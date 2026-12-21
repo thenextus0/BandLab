@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Bağlantı sürerken uygulamanın arka planda canlı kalması için ön plan hizmeti. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Yalnızca hava durumu için (Open-Meteo). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+
+    <!-- allowBackup=false: auth key ve saklanan sağlık verisi telefon yedeğine girmesin. -->
+    <application
+        android:allowBackup="false"
+        android:label="BandLab"
+        android:theme="@style/AppTheme">
+        <!-- Kullanıcı Ayarlar'dan bildirim erişimi vermeden çalışmaz. -->
+        <service android:name=".PhoneNotifications" android:exported="true"
+            android:label="BandLab bildirim aktarımı"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <service android:name=".BandService" android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <activity android:name=".DiscoveryActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:enableOnBackInvokedCallback="false"
+            android:configChanges="orientation|screenSize|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

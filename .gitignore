@@ -1,0 +1,9 @@
+authkey.local.txt
+*.local.txt
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+*.apk
+*.log
